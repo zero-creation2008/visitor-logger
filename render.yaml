@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: visitor-logger
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn appp:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: REDIRECT_URL
+        value: https://neal.fun/spend-elon/
+      - key: TRUST_PROXY
+        value: "1"
